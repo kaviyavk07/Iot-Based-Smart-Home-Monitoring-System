@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "KAVIYA V",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 40, "left": 170, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 130, "left": 170, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "light", "top": 0, "left": 270, "attrs": { "color": "yellow", "label": "Light" } },
+    { "type": "wokwi-led", "id": "fan", "top": 110, "left": 270, "attrs": { "color": "blue", "label": "Fan" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:26", "r1:1", "orange", [] ],
+    [ "r1:2", "light:A", "orange", [] ],
+    [ "light:C", "esp:GND.1", "black", [] ],
+    [ "esp:27", "r2:1", "blue", [] ],
+    [ "r2:2", "fan:A", "blue", [] ],
+    [ "fan:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
